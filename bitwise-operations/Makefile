@@ -1,6 +1,8 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -Werror
-TARGET = prg1pmsN3146
+CFLAGS = -std=c11 -Wall -Wextra -Werror
+TARGET = bit_reverse
+
+.PHONY: all clean
 
 all: $(TARGET)
 
