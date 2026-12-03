@@ -35,7 +35,7 @@ def test_shuffle_str() -> None:
     prng: MyPRNG = MyPRNG(gen)
     s: str = "hello"
     shuffled: str = prng.shuffle_str(s)
-    assert set(shuffled) == set(s) and len(shuffled) == len(s)
+    assert sorted(shuffled) == sorted(s) and len(shuffled) == len(s)
 
 def test_midsquare_known_sequence() -> None:
     gen = midsquare(123, N=8)
