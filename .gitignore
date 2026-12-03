@@ -1,0 +1,25 @@
+# macOS
+.DS_Store
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# C/C++ build artifacts
+*.o
+*.obj
+*.exe
+*.out
+a.out
+build/
+
+# IDE settings
+.idea/
+.vscode/
+
+# Environment variables
+.env
+.env.local
