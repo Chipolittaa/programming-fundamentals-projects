@@ -1,11 +1,13 @@
 CC = gcc
-CFLAGS = -Wall -Wextra -std=c99 -O2
-TARGET = prg2psmN3146
+CFLAGS = -std=c11 -Wall -Wextra -Werror -O2
+TARGET = matrix_transform
+
+.PHONY: all clean
 
 all: $(TARGET)
 
-$(TARGET): prg2psmN3146.c
-	$(CC) $(CFLAGS) -o $(TARGET) prg2psmN3146.c
+$(TARGET): main.c
+	$(CC) $(CFLAGS) -o $(TARGET) main.c
 
 clean:
 	rm -f $(TARGET)
