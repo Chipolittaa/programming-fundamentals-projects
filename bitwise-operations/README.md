@@ -1,105 +1,42 @@
 # Bitwise and Logical Operations
 
-## Description
+A C program that reverses the bit order of an unsigned 64-bit integer.
 
-A C program for Linux that **reverses the bit order** of a 64-bit number.
+## Features
 
-Example:
-```
-Input:  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001101  (number 13)
-Output: 10110000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
-```
+- Bitwise shifts, masking, and OR operations.
+- 64-bit unsigned integers (`uint64_t`).
+- Input validation and overflow detection.
+- Pseudorandom input generation.
 
-### What the program does
+## Build and Run
 
-1. Accepts a decimal number as an argument (or generates a random one)
-2. Prints its 64-bit binary representation
-3. Reverses all 64 bits
-4. Prints the result in binary
+Requirements: GCC (C11), Make.
 
-### Key bitwise operations
-
-| Operation | Used in | Purpose |
-|-----------|---------|---------|
-| `num >> i` | `print_binary` | Right shift — get the bit at position `i` |
-| `& 1` | `print_binary` | Masking — isolate the least significant bit |
-| `reversed << 1` | `reverse_bits` | Left shift — make room for the next bit |
-| `\| (num & 1)` | `reverse_bits` | OR — write the LSB of the source number into result |
-| `num >>= 1` | `reverse_bits` | Shift — move to the next bit |
-
----
-
-## Requirements
-
-- OS: Linux
-- Compiler: `gcc`
-- Build tool: `make`
-
----
-
-## Build & Run
-
-### Build
 ```bash
 make
+./bit_reverse 13
 ```
 
-### Run with a number
+Run without arguments to generate a random number:
+
 ```bash
-./prg1pmsN3146 <number>
+./bit_reverse
 ```
 
-### Run without arguments (random number)
-```bash
-./prg1pmsN3146
-```
+Remove build artifacts:
 
-### Clean compiled files
 ```bash
 make clean
 ```
 
----
+## Example
 
-## Examples
-
-![Program output example](assets/screenshot.png)
-
-```bash
-$ ./prg1pmsN3146 1
-Original number in binary:
-00000000 00000000 00000000 00000000 00000000 00000000 00000000 00000001 
-Number after bit reversal in binary:
-10000000 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
-
-$ ./prg1pmsN3146 255
-Original number in binary:
-00000000 00000000 00000000 00000000 00000000 00000000 00000000 11111111 
-Number after bit reversal in binary:
-11111111 00000000 00000000 00000000 00000000 00000000 00000000 00000000 
+```text
+Input:  00000000 00000000 00000000 00000000 00000000 00000000 00000000 00001101
+Output: 10110000 00000000 00000000 00000000 00000000 00000000 00000000 00000000
 ```
 
-### Error handling
-```bash
-$ ./prg1pmsN3146 abc
-Error: 'abc' is not a valid number.
-```
+## Technologies
 
----
-
-## Project structure
-
-```
-Bitwise and logical operations/
-├── main.c          # Source code
-├── Makefile        # Build configuration
-├── README.md       # Project description
-└── assets/
-    └── screenshot.png  # Example output
-```
-
----
-
-## Author
-
-Polina — 2nd year student, ITMO University, Information Security
+C, Linux, GCC, Make.
